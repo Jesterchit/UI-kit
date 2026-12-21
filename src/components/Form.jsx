@@ -1,23 +1,23 @@
-import { useState } from "react";
+import React from "react";
 import Input from "./Input.jsx";
 import Button from "./Button.jsx";
 
-export default function Form() {
-  const [value, setValue] = useState("");
-  const [message, setMessage] = useState("");
-
+function Form({ value, onChange, onSubmit }) {
   function handleSubmit(event) {
     event.preventDefault();
-    setMessage(value.trim() ? `Вы отправили: ${value}` : "Сначала введите текст.");
+    onSubmit();
   }
 
   return (
-    <div className="demo-card">
-      <form className="form" onSubmit={handleSubmit}>
-        <Input value={value} onChange={setValue} placeholder="Ваше имя" />
-        <Button type="submit">Отправить</Button>
-      </form>
-      {message && <p className="hint" role="status">{message}</p>}
-    </div>
+    <form className="search-form" onSubmit={handleSubmit}>
+      <Input
+        value={value}
+        onChange={onChange}
+        placeholder="Поиск по имени или email..."
+      />
+      <Button type="submit">Найти</Button>
+    </form>
   );
 }
+
+export default Form;

@@ -1,17 +1,36 @@
-export default function Pagination({ page, onChange }) {
+import React from "react";
+function Pagination({ currentPage, totalPages, onChange }) {
+  if (totalPages <= 1) return null;
+
   return (
     <div className="pagination">
-      <button className="page-button" disabled={page === 1} onClick={() => onChange(page - 1)}>Назад</button>
-      {[1, 2, 3, 4, 5].map((number) => (
+      <button
+        className="page-button"
+        onClick={() => onChange(currentPage - 1)}
+        disabled={currentPage === 1}
+      >
+        ‹
+      </button>
+
+      {Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => (
         <button
-          key={number}
-          className={`page-button ${page === number ? "active" : ""}`}
-          onClick={() => onChange(number)}
+          key={page}
+          className={`page-button ${currentPage === page ? "active" : ""}`}
+          onClick={() => onChange(page)}
         >
-          {number}
+          {page}
         </button>
       ))}
-      <button className="page-button" disabled={page === 5} onClick={() => onChange(page + 1)}>Далее</button>
+
+      <button
+        className="page-button"
+        onClick={() => onChange(currentPage + 1)}
+        disabled={currentPage === totalPages}
+      >
+        ›
+      </button>
     </div>
   );
 }
+
+export default Pagination;
